@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h2><span class="logo">✓</span> TaskFlow</h2>
+
+            <p class="menu-title">TASKS</p>
+            <button class="menu active" onclick="showTasks('all')">▦ &nbsp; All Tasks <span id="allCount">6</span></button>
+            <button class="menu" onclick="showTasks('pending')">◷ &nbsp; Pending <span id="pendingCount">4</span></button>
+            <button class="menu" onclick="showTasks('completed')">✓ &nbsp; Completed <span id="completedCount">2</span></button>
+
+            <div class="sidebar-bottom">
+                <div class="focus">
+                    <b>☆ Daily Focus</b>
+                    <p>Small, consistent steps each day lead to big progress.</p>
+                </div>
+                <div class="profile">
+                    <div class="avatar">AM</div>
+                    <div><b>Alex Morgan</b><small>Personal Workspace</small></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="welcome">
+                <div>
+                    <p class="date" id="todayDate"></p>
+                    <h1>Welcome back!</h1>
+                    <p class="subtitle">Organize your priorities, track deadlines, and stay on top of your daily tasks.</p>
+                </div>
+                <button class="add-button" onclick="openForm()">＋ Add New Task</button>
+            </header>
+
+            <section class="stats">
+                <div class="stat">
+                    <div class="stat-heading">Total Tasks <span class="stat-icon purple">▤</span></div>
+                    <h2 id="totalTasks">6</h2><p>All tracked items</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-heading">Pending Tasks <span class="stat-icon orange">◷</span></div>
+                    <h2 id="pendingTasks">4</h2><p>Waiting to be done</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-heading">Completed Tasks <span class="stat-icon green">✓</span></div>
+                    <h2 id="completedTasks">2</h2><p>Finished successfully</p>
+                </div>
+                <div class="stat">
+                    <div class="stat-heading">Completion Rate <span class="stat-icon blue">▥</span></div>
+                    <h2 id="rate">33%</h2>
+                    <div class="progress"><div id="progressBar"></div></div>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <h2>Your Tasks</h2>
+                <p class="shown" id="shownCount">6 tasks shown</p>
+
+                <div class="tools">
+                    <input type="text" id="search" placeholder="⌕  Search tasks by title or description..." oninput="displayTasks()">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTasks('all')">All</button>
+                        <button class="tab" onclick="showTasks('pending')">Pending</button>
+                        <button class="tab" onclick="showTasks('completed')">Completed</button>
+                    </div>
+                    <label class="sort">Sort by
+                        <select id="sort" onchange="displayTasks()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div id="taskList"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-box">
+            <button class="close" onclick="closeForm()">×</button>
+            <h2 id="formHeading">Add New Task</h2>
+            <form onsubmit="saveTask(event)">
+                <label>Task title
+                    <input type="text" id="title" required placeholder="Enter task title">
+                </label>
+                <label>Description
+                    <textarea id="description" placeholder="Enter task description"></textarea>
+                </label>
+                <div class="form-row">
+                    <label>Priority
+                        <select id="priority">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </label>
+                    <label>Due date
+                        <input type="date" id="dueDate">
+                    </label>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="cancel" onclick="closeForm()">Cancel</button>
+                    <button type="submit" class="add-button" id="saveButton">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

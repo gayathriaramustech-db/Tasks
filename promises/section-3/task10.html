@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promise.allSettled Example</title>
+</head>
+<body>
+
+<script>
+
+    // Promise 1 - Fulfilled
+    const promise1 = new Promise((resolve, reject) => {
+        resolve("Registration Successful");
+    });
+
+    // Promise 2 - Rejected
+    const promise2 = new Promise((resolve, reject) => {
+        reject("Email Verification Failed");
+    });
+
+    // Promise 3 - Fulfilled
+    const promise3 = new Promise((resolve, reject) => {
+        resolve("Profile Created");
+    });
+
+    // Promise.allSettled()
+    Promise.allSettled([promise1, promise2, promise3])
+
+        .then((results) => {
+
+            results.forEach((result, index) => {
+
+                console.log("Promise " + (index + 1));
+                console.log("Status:", result.status);
+
+                if (result.status === "fulfilled") {
+                    console.log("Result:", result.value);
+                }
+                else {
+                    console.log("Error:", result.reason);
+                }
+
+                console.log("-------------------");
+
+            });
+
+        });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function DataFetch()
+        {
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    const data="Data fetched successfully";
+                    resolve(data);
+                },3000)
+               
+            })
+                
+        }
+        DataFetch().then((data)=>{console.log(data)
+                                console.log("Data Loaded Successfully")})
+                    .catch((error)=>{console.error(error)});
+    </script>
+</body>
+</html>

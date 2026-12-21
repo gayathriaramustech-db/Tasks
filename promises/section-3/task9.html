@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promise.all Example</title>
+</head>
+<body>
+
+<script>
+
+    // Promise 1
+    const promise1 = new Promise((resolve, reject) => {
+        resolve("User Details Loaded");
+    });
+
+    // Promise 2
+    const promise2 = new Promise((resolve, reject) => {
+        reject("Orders Loaded");
+    });
+
+    // Promise 3
+    const promise3 = new Promise((resolve, reject) => {
+        resolve("Payment Details Loaded");
+    });
+
+    // Promise.all()
+    Promise.all([promise1, promise2, promise3])
+
+        .then((results) => {
+            results.forEach((data) => {
+                console.log(data);
+            });
+        })
+
+        .catch((error) => {
+            console.error(error);
+        });
+
+</script>
+
+</body>
+</html>

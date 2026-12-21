@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodieHub — Discover the Best Food Near You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#127828;</span>
+          <span>Foodie<span class="accent">Hub</span></span>
+        </a>
+
+        <form class="nav-search" id="nav-search-form" role="search">
+          <input
+            type="text"
+            id="nav-search-input"
+            placeholder="Search restaurants or dishes..."
+            aria-label="Search restaurants or dishes"
+          />
+          <button type="submit" class="nav-search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+            <li><a href="index.html#about-us" class="nav-link">About Us</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="cart.html" class="cart-link" aria-label="Shopping Cart">
+              <span>&#128722; Cart</span>
+              <span class="cart-badge" id="nav-cart-count">0</span>
+            </a>
+
+            <div class="user-nav-group" id="nav-guest-actions">
+              <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+              <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <div class="user-nav-group hidden" id="nav-user-actions">
+              <a href="profile.html" class="profile-chip" title="View Profile">
+                <span class="profile-avatar-dot" id="nav-user-initial">U</span>
+                <span id="nav-user-name">User</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-badge">&#9889; Express Delivery in 25 Minutes</span>
+            <h1>Discover the <span>Best Food</span> Near You</h1>
+            <p class="hero-subtitle">
+              Order delicious food from your favourite restaurants.
+            </p>
+
+            <form class="hero-search-bar" id="hero-search-form">
+              <div class="hero-input-group hero-location-group">
+                <span class="hero-input-icon">&#128205;</span>
+                <input
+                  type="text"
+                  id="hero-location-input"
+                  placeholder="Enter delivery location (e.g. Koramangala)"
+                  aria-label="Delivery location"
+                />
+              </div>
+
+              <div class="hero-input-group">
+                <span class="hero-input-icon">&#127869;</span>
+                <input
+                  type="text"
+                  id="hero-food-input"
+                  placeholder="Search for biryani, pizza, burgers..."
+                  aria-label="Search food or restaurant"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary hero-search-submit">
+                Search Food
+              </button>
+            </form>
+
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <strong>500+</strong>
+                <span>Partner Kitchens</span>
+              </div>
+              <div class="hero-stat-item">
+                <strong>25 mins</strong>
+                <span>Avg. Delivery Time</span>
+              </div>
+              <div class="hero-stat-item">
+                <strong>4.8 &#9733;</strong>
+                <span>Customer Satisfaction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Food Categories Section -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">What's on your mind?</h2>
+              <p class="section-subtitle">
+                Explore popular cuisines and freshly crafted dishes ready for delivery.
+              </p>
+            </div>
+            <a href="restaurants.html" class="btn btn-outline-orange btn-sm">
+              Explore All Cuisines &rarr;
+            </a>
+          </div>
+
+          <div class="categories-grid" id="home-categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Popular Restaurants Section -->
+      <section class="section section-white">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Popular Restaurants</h2>
+              <p class="section-subtitle">
+                Top-rated kitchens loved by foodies in your neighborhood.
+              </p>
+            </div>
+            <a href="restaurants.html" class="btn btn-primary btn-sm">
+              View All Restaurants &rarr;
+            </a>
+          </div>
+
+          <div class="restaurants-grid" id="popular-restaurants-grid"></div>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section class="section" id="about-us">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-content">
+              <span class="about-tag">About FoodieHub</span>
+              <h2>Freshly prepared meals delivered straight from top kitchens to your door.</h2>
+              <p>
+                FoodieHub connects hungry food lovers with curated local restaurants,
+                cloud kitchens, and beloved neighborhood eateries. Whether you are craving
+                Hyderabadi dum biryani, wood-fired sourdough pizza, or warm chocolate lava cake,
+                we make ordering effortless and reliable.
+              </p>
+
+              <div class="about-features">
+                <div class="about-feature-card">
+                  <div class="about-feature-icon">&#128640;</div>
+                  <h3>Lightning Fast Delivery</h3>
+                  <p>Hot, fresh meals arriving right on time with live bill transparency.</p>
+                </div>
+                <div class="about-feature-card">
+                  <div class="about-feature-icon">&#11088;</div>
+                  <h3>Curated Top Kitchens</h3>
+                  <p>Only verified restaurants maintaining strict hygiene and flavor standards.</p>
+                </div>
+                <div class="about-feature-card">
+                  <div class="about-feature-icon">&#127860;</div>
+                  <h3>Diverse Cuisines</h3>
+                  <p>From authentic South &amp; North Indian classics to global comfort food.</p>
+                </div>
+                <div class="about-feature-card">
+                  <div class="about-feature-icon">&#128179;</div>
+                  <h3>Easy Checkout</h3>
+                  <p>Instant cart updates, transparent taxes, and complete order history.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-showcase">
+              <img src="images/starters.jpg" alt="Charred Paneer Tikka and Spring Rolls" loading="lazy" />
+              <img src="images/north-indian.jpg" alt="Butter Chicken and Garlic Naan" loading="lazy" />
+              <img src="images/desserts.jpg" alt="Molten Chocolate Lava Cake" loading="lazy" />
+              <img src="images/beverages.jpg" alt="Refreshing Mango Lassi and Cold Brew" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon">&#127828;</span>
+              <span>Foodie<span class="accent">Hub</span></span>
+            </a>
+            <p>
+              Discover the best restaurants, street food favorites, and gourmet kitchens
+              near you with fast doorstep delivery.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">X</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="restaurants.html">Browse Restaurants</a>
+              <a href="cart.html">Shopping Cart</a>
+              <a href="profile.html">My Profile &amp; Orders</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <button type="button" id="privacy-policy-btn">Privacy Policy</button>
+              <button type="button" id="terms-btn">Terms &amp; Conditions</button>
+              <a href="index.html#about-us">About FoodieHub</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-list">
+              <span>&#128205; 42 Culinary Plaza, Koramangala, Bengaluru</span>
+              <span>&#128222; +91 80 4567 8910</span>
+              <span>&#9993; support@foodiehub.demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FoodieHub. All rights reserved.</span>
+          <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/restaurants.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

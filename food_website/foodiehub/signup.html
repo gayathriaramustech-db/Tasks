@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - FoodieHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#127828;</span>
+          <span>Foodie<span class="accent">Hub</span></span>
+        </a>
+
+        <form class="nav-search" id="nav-search-form" role="search">
+          <input
+            type="text"
+            id="nav-search-input"
+            placeholder="Search restaurants or dishes..."
+            aria-label="Search restaurants or dishes"
+          />
+          <button type="submit" class="nav-search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+            <li><a href="index.html#about-us" class="nav-link">About Us</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="cart.html" class="cart-link" aria-label="Shopping Cart">
+              <span>&#128722; Cart</span>
+              <span class="cart-badge" id="nav-cart-count">0</span>
+            </a>
+
+            <div class="user-nav-group" id="nav-guest-actions">
+              <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+              <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <div class="user-nav-group hidden" id="nav-user-actions">
+              <a href="profile.html" class="profile-chip" title="View Profile">
+                <span class="profile-avatar-dot" id="nav-user-initial">U</span>
+                <span id="nav-user-name">User</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="auth-wrapper">
+        <aside class="auth-banner">
+          <div>
+            <span class="auth-banner-badge">Join FoodieHub</span>
+            <h2>Craving something amazing tonight?</h2>
+            <p>
+              Create your free FoodieHub account to order from top local restaurants,
+              save your favorite delivery spots, and track every order.
+            </p>
+          </div>
+
+          <div class="auth-perks">
+            <div class="auth-perk-item">
+              <span class="auth-perk-dot">&#10003;</span>
+              <span>Fast checkout &amp; saved delivery details</span>
+            </div>
+            <div class="auth-perk-item">
+              <span class="auth-perk-dot">&#10003;</span>
+              <span>Access exclusive restaurant offers</span>
+            </div>
+            <div class="auth-perk-item">
+              <span class="auth-perk-dot">&#10003;</span>
+              <span>Complete order history in your profile</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="auth-form-panel">
+          <div class="auth-form-header">
+            <h1>Create Account</h1>
+            <p>Fill in your details below to get started.</p>
+          </div>
+
+          <div id="signup-alert" class="alert hidden" role="alert"></div>
+
+          <form id="signup-form" novalidate>
+            <div class="form-group">
+              <label for="signup-name" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="signup-name"
+                class="form-control"
+                placeholder="e.g. Aarav Sharma"
+                required
+              />
+              <span class="field-error" id="error-signup-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="signup-email"
+                class="form-control"
+                placeholder="e.g. aarav@example.com"
+                required
+              />
+              <span class="field-error" id="error-signup-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-phone" class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                id="signup-phone"
+                class="form-control"
+                placeholder="e.g. 9876543210"
+                required
+              />
+              <span class="field-error" id="error-signup-phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password" class="form-label">Password (min 8 characters)</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="signup-password"
+                  class="form-control"
+                  placeholder="Enter at least 8 characters"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password-btn"
+                  data-toggle-password="signup-password"
+                >
+                  Show
+                </button>
+              </div>
+              <span class="field-error" id="error-signup-password"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm-password" class="form-label">Confirm Password</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="signup-confirm-password"
+                  class="form-control"
+                  placeholder="Re-enter your password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password-btn"
+                  data-toggle-password="signup-confirm-password"
+                >
+                  Show
+                </button>
+              </div>
+              <span class="field-error" id="error-signup-confirm-password"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-footer-text">
+            Already have an account?
+            <a href="login.html" class="text-link">Log in here</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon">&#127828;</span>
+              <span>Foodie<span class="accent">Hub</span></span>
+            </a>
+            <p>
+              Discover the best restaurants, street food favorites, and gourmet kitchens
+              near you with fast doorstep delivery.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">X</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="restaurants.html">Browse Restaurants</a>
+              <a href="cart.html">Shopping Cart</a>
+              <a href="profile.html">My Profile &amp; Orders</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <button type="button" id="privacy-policy-btn">Privacy Policy</button>
+              <button type="button" id="terms-btn">Terms &amp; Conditions</button>
+              <a href="index.html#about-us">About FoodieHub</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-list">
+              <span>&#128205; 42 Culinary Plaza, Koramangala, Bengaluru</span>
+              <span>&#128222; +91 80 4567 8910</span>
+              <span>&#9993; support@foodiehub.demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FoodieHub. All rights reserved.</span>
+          <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

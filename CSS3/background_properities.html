@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Background Properties</title>
+
+    <style>
+        body {
+            background-color: white;
+            font-family: Georgia;
+        }
+
+        .left {
+            float: left;
+            width: 50%;
+        }
+
+        .right {
+            float: left;
+            width: 45%;
+        }
+
+        h4 {
+            margin-bottom: 10px;
+        }
+
+        .box1 {
+            background-color: yellow;
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+        }
+
+        .box2 {
+            background-image: url("https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=200");
+            background-size: cover;
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+        }
+
+        .box3 {
+            background-image: url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200");
+            background-size: cover;
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+        }
+
+        .box4 {
+            background: linear-gradient(blue, yellow, green, red);
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+        }
+
+        .box5 {
+            background: radial-gradient(circle, yellow, red, yellow, red);
+            width: 70px;
+            height: 70px;
+            border: 1px solid black;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="left">
+
+        <h4>1. Background Color</h4>
+
+        <div class="box1"></div>
+
+        <h4>2. Background-Image</h4>
+
+        <div class="box2"></div>
+
+        <h4>3. Background-Image with Background-size</h4>
+
+        <div class="box3"></div>
+
+    </div>
+
+    <div class="right">
+
+        <h4>4. Background Linear Gradient</h4>
+
+        <div class="box4"></div>
+
+        <h4>5. Background Radial Gradient</h4>
+
+        <div class="box5"></div>
+
+    </div>
+
+</body>
+</html>

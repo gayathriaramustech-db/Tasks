@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Login</title>
+</head>
+<body>
+
+<script>
+
+    function loginEmployee(username, password) {
+
+        return new Promise((resolve, reject) => {
+
+            const validUsername = "admin";
+            const validPassword = "12345";
+
+            if (username === validUsername && password === validPassword) {
+                resolve("Login Successful");
+            }
+            else {
+                reject("Invalid Username or Password");
+            }
+
+        });
+    }
+
+    // Test with valid credentials
+    loginEmployee("admin", "12345")
+        .then((data) => {
+            console.log(data);
+        })
+        .catch((error) => {
+            console.error(error);
+        })
+        .finally(() => {
+            console.log("Login Process Completed");
+        });
+
+
+    // Test with invalid credentials
+    loginEmployee("user", "123")
+        .then((data) => {
+            console.log(data);
+        })
+        .catch((error) => {
+            console.error(error);
+        })
+        .finally(() => {
+            console.log("Login Process Completed");
+        });
+
+</script>
+
+</body>
+</html>

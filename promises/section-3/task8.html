@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promise Chain Example</title>
+</head>
+<body>
+
+<script>
+
+    Promise.resolve(10)
+
+        .then((num) => {
+            console.log("Starting Number:", num);
+            return num * 2;
+        })
+
+        .then((num) => {
+            console.log("After Multiplication:", num);
+            return num + 5;
+        })
+
+        .then((num) => {
+            console.log("After Addition:", num);
+            return num - 3;
+        })
+
+        .then((num) => {
+            console.log("After Subtraction:", num);
+        })
+
+        .catch((error) => {
+            console.log(error);
+        });
+
+</script>
+
+</body>
+</html>

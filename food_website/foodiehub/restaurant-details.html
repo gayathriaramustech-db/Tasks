@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Menu - FoodieHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/restaurant.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#127828;</span>
+          <span>Foodie<span class="accent">Hub</span></span>
+        </a>
+
+        <form class="nav-search" id="nav-search-form" role="search">
+          <input
+            type="text"
+            id="nav-search-input"
+            placeholder="Search restaurants or dishes..."
+            aria-label="Search restaurants or dishes"
+          />
+          <button type="submit" class="nav-search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="restaurants.html" class="nav-link active">Restaurants</a></li>
+            <li><a href="index.html#about-us" class="nav-link">About Us</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="cart.html" class="cart-link" aria-label="Shopping Cart">
+              <span>&#128722; Cart</span>
+              <span class="cart-badge" id="nav-cart-count">0</span>
+            </a>
+
+            <div class="user-nav-group" id="nav-guest-actions">
+              <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+              <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <div class="user-nav-group hidden" id="nav-user-actions">
+              <a href="profile.html" class="profile-chip" title="View Profile">
+                <span class="profile-avatar-dot" id="nav-user-initial">U</span>
+                <span id="nav-user-name">User</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="restaurants.html">Restaurants</a>
+        <span>/</span>
+        <strong id="breadcrumb-restaurant-name">Menu</strong>
+      </nav>
+
+      <!-- Restaurant Header Info -->
+      <section class="restaurant-hero-card" id="restaurant-hero-container"></section>
+
+      <!-- Category Tabs -->
+      <div class="menu-controls">
+        <div class="category-tabs" id="menu-category-tabs"></div>
+      </div>
+
+      <!-- Menu Sections -->
+      <div id="restaurant-menu-container"></div>
+
+      <!-- Sticky Floating Cart Bar -->
+      <div class="floating-cart-bar hidden" id="floating-cart-bar">
+        <strong id="floating-cart-text">0 items added</strong>
+        <a href="cart.html" class="btn btn-sm">View Cart &amp; Checkout &rarr;</a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon">&#127828;</span>
+              <span>Foodie<span class="accent">Hub</span></span>
+            </a>
+            <p>
+              Discover the best restaurants, street food favorites, and gourmet kitchens
+              near you with fast doorstep delivery.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">X</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="restaurants.html">Browse Restaurants</a>
+              <a href="cart.html">Shopping Cart</a>
+              <a href="profile.html">My Profile &amp; Orders</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <button type="button" id="privacy-policy-btn">Privacy Policy</button>
+              <button type="button" id="terms-btn">Terms &amp; Conditions</button>
+              <a href="index.html#about-us">About FoodieHub</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-list">
+              <span>&#128205; 42 Culinary Plaza, Koramangala, Bengaluru</span>
+              <span>&#128222; +91 80 4567 8910</span>
+              <span>&#9993; support@foodiehub.demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FoodieHub. All rights reserved.</span>
+          <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/restaurants.js"></script>
+  </body>
+</html>

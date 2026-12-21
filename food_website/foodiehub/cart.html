@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - FoodieHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/restaurant.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#127828;</span>
+          <span>Foodie<span class="accent">Hub</span></span>
+        </a>
+
+        <form class="nav-search" id="nav-search-form" role="search">
+          <input
+            type="text"
+            id="nav-search-input"
+            placeholder="Search restaurants or dishes..."
+            aria-label="Search restaurants or dishes"
+          />
+          <button type="submit" class="nav-search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+            <li><a href="index.html#about-us" class="nav-link">About Us</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="cart.html" class="cart-link active" aria-label="Shopping Cart">
+              <span>&#128722; Cart</span>
+              <span class="cart-badge" id="nav-cart-count">0</span>
+            </a>
+
+            <div class="user-nav-group" id="nav-guest-actions">
+              <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+              <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <div class="user-nav-group hidden" id="nav-user-actions">
+              <a href="profile.html" class="profile-chip" title="View Profile">
+                <span class="profile-avatar-dot" id="nav-user-initial">U</span>
+                <span id="nav-user-name">User</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1>Your Shopping Cart</h1>
+          <p>Review your dishes, adjust quantities, and place your food order.</p>
+        </div>
+      </section>
+
+      <section class="cart-section">
+        <div class="container">
+          <div id="cart-alert" class="alert hidden" role="alert"></div>
+
+          <!-- Active Cart Layout -->
+          <div class="cart-layout" id="cart-layout">
+            <div class="cart-card">
+              <div class="cart-card-header">
+                <h2>Selected Food Items</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="clear-cart-btn">
+                  Clear Cart
+                </button>
+              </div>
+              <div class="cart-items-list" id="cart-items-list"></div>
+            </div>
+
+            <aside class="cart-card">
+              <div class="cart-card-header">
+                <h2>Bill Summary</h2>
+              </div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Item Subtotal</span>
+                  <strong id="summary-subtotal">₹0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery Charges</span>
+                  <strong id="summary-delivery">₹40</strong>
+                </div>
+                <div class="summary-row">
+                  <span>GST &amp; Taxes (5%)</span>
+                  <strong id="summary-tax">₹0</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-total">
+                  <span>Final Total</span>
+                  <span id="summary-total">₹0</span>
+                </div>
+              </div>
+
+              <div class="free-delivery-hint hidden" id="free-delivery-hint"></div>
+
+              <div class="delivery-note-box">
+                <label for="delivery-address-input">Delivery Address</label>
+                <input
+                  type="text"
+                  id="delivery-address-input"
+                  placeholder="Enter house/flat no., street &amp; landmark"
+                />
+              </div>
+
+              <div class="cart-summary-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="place-order-btn">
+                  Place Order
+                </button>
+                <a href="restaurants.html" class="btn btn-outline">
+                  Continue Shopping
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Empty Cart View -->
+          <div class="empty-cart-card hidden" id="empty-cart-box">
+            <div class="empty-cart-icon">&#128722;</div>
+            <h2>Your cart is empty</h2>
+            <p>
+              Looks like you haven't added any delicious dishes yet. Explore top restaurants near you!
+            </p>
+            <a href="restaurants.html" class="btn btn-primary btn-lg">
+              Continue Shopping
+            </a>
+          </div>
+
+          <!-- Order Confirmation View -->
+          <div class="empty-cart-card order-confirm-box hidden" id="order-confirmation-box">
+            <div class="confirm-check-circle">&#10003;</div>
+            <h2>Order Placed Successfully!</h2>
+            <span class="confirm-order-id" id="confirm-order-id">Order ID: FH-000000</span>
+            <p>
+              Thank you for ordering with FoodieHub. Your kitchen has started preparing your meal!
+            </p>
+            <div class="confirm-details-box" id="confirm-order-summary"></div>
+            <div class="confirm-actions">
+              <a href="profile.html" class="btn btn-primary">View Order History</a>
+              <a href="restaurants.html" class="btn btn-outline">Order More Food</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon">&#127828;</span>
+              <span>Foodie<span class="accent">Hub</span></span>
+            </a>
+            <p>
+              Discover the best restaurants, street food favorites, and gourmet kitchens
+              near you with fast doorstep delivery.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">X</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="restaurants.html">Browse Restaurants</a>
+              <a href="cart.html">Shopping Cart</a>
+              <a href="profile.html">My Profile &amp; Orders</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <button type="button" id="privacy-policy-btn">Privacy Policy</button>
+              <button type="button" id="terms-btn">Terms &amp; Conditions</button>
+              <a href="index.html#about-us">About FoodieHub</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-list">
+              <span>&#128205; 42 Culinary Plaza, Koramangala, Bengaluru</span>
+              <span>&#128222; +91 80 4567 8910</span>
+              <span>&#9993; support@foodiehub.demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FoodieHub. All rights reserved.</span>
+          <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

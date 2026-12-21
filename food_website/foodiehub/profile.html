@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - FoodieHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#127828;</span>
+          <span>Foodie<span class="accent">Hub</span></span>
+        </a>
+
+        <form class="nav-search" id="nav-search-form" role="search">
+          <input
+            type="text"
+            id="nav-search-input"
+            placeholder="Search restaurants or dishes..."
+            aria-label="Search restaurants or dishes"
+          />
+          <button type="submit" class="nav-search-btn" aria-label="Search">
+            &#128269;
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+            <li><a href="index.html#about-us" class="nav-link">About Us</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="cart.html" class="cart-link" aria-label="Shopping Cart">
+              <span>&#128722; Cart</span>
+              <span class="cart-badge" id="nav-cart-count">0</span>
+            </a>
+
+            <div class="user-nav-group" id="nav-guest-actions">
+              <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+              <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <div class="user-nav-group hidden" id="nav-user-actions">
+              <a href="profile.html" class="profile-chip" title="View Profile">
+                <span class="profile-avatar-dot" id="nav-user-initial">U</span>
+                <span id="nav-user-name">User</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-section">
+      <div class="container">
+        <!-- Guest Prompt when not logged in -->
+        <div class="profile-card empty-state-box hidden" id="profile-guest-prompt">
+          <div class="empty-state-icon">&#128274;</div>
+          <h3>Please log in to view your profile</h3>
+          <p>
+            Access your personal details, update your delivery phone number, and view past orders.
+          </p>
+          <a href="login.html" class="btn btn-primary">Go to Login</a>
+          <a href="signup.html" class="btn btn-outline">Sign Up</a>
+        </div>
+
+        <!-- Logged-In Profile Content -->
+        <div id="profile-content" class="hidden">
+          <section class="profile-header-card">
+            <div class="profile-identity">
+              <div class="profile-avatar-lg" id="profile-avatar-initial">U</div>
+              <div>
+                <h1 id="profile-header-name">User Name</h1>
+                <p id="profile-header-meta">user@example.com</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="profile-logout-btn">
+              Logout
+            </button>
+          </section>
+
+          <div class="profile-grid">
+            <!-- Profile Update Card -->
+            <section class="profile-card">
+              <h2>Account Details</h2>
+              <div id="profile-alert" class="alert hidden" role="alert"></div>
+
+              <form id="profile-form" novalidate>
+                <div class="form-group">
+                  <label for="profile-name" class="form-label">Full Name</label>
+                  <input type="text" id="profile-name" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-email" class="form-label">Email Address</label>
+                  <input type="email" id="profile-email" class="form-control" readonly />
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-phone" class="form-label">Phone Number</label>
+                  <input type="tel" id="profile-phone" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-address" class="form-label">Saved Delivery Address</label>
+                  <input
+                    type="text"
+                    id="profile-address"
+                    class="form-control"
+                    placeholder="Enter default delivery address"
+                  />
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit-btn">
+                  Save Changes
+                </button>
+              </form>
+            </section>
+
+            <!-- Order History Card -->
+            <section class="profile-card">
+              <h2>Order History</h2>
+              <div class="orders-list" id="orders-history-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon">&#127828;</span>
+              <span>Foodie<span class="accent">Hub</span></span>
+            </a>
+            <p>
+              Discover the best restaurants, street food favorites, and gourmet kitchens
+              near you with fast doorstep delivery.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">X</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="restaurants.html">Browse Restaurants</a>
+              <a href="cart.html">Shopping Cart</a>
+              <a href="profile.html">My Profile &amp; Orders</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <div class="footer-links">
+              <button type="button" id="privacy-policy-btn">Privacy Policy</button>
+              <button type="button" id="terms-btn">Terms &amp; Conditions</button>
+              <a href="index.html#about-us">About FoodieHub</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-list">
+              <span>&#128205; 42 Culinary Plaza, Koramangala, Bengaluru</span>
+              <span>&#128222; +91 80 4567 8910</span>
+              <span>&#9993; support@foodiehub.demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FoodieHub. All rights reserved.</span>
+          <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

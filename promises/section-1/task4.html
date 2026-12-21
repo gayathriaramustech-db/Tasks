@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function payment()
+        {
+            return new Promise((resolve,reject)=>{
+                const success=true;
+                if(success)
+                {
+                    resolve("Payment Successful");
+                }
+                else
+                {
+                    reject("“Payment Failed");
+                }
+            })
+        }
+        payment().then((data)=>{console.log(data)})
+                 .catch((error)=>{console.error(error)})
+                 .finally(()=>{console.log("Transaction Completed")});
+    </script>
+</body>
+</html>

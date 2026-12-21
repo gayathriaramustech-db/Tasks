@@ -1,0 +1,116 @@
+<html>
+<head>
+    <title>My Guest Book</title>
+
+    <style>
+        table {
+            width: 850px;
+        }
+
+        td {
+            padding: 3px;
+        }
+
+        h1 {
+            font-family: "Times New Roman";
+        }
+
+        input[type="text"] {
+            width: 335px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Guest Book</h1>
+
+    <p>Please sign my guest Book !</p>
+
+    <form>
+
+        <table>
+
+            <tr>
+                <td><b>What is your name?</b></td>
+                <td>
+                    <input type="text" placeholder="First name">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>What is your Email address?</b></td>
+                <td>
+                    <input type="text" placeholder="Your Email Address">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Please check all that apply!</b></td>
+                <td>
+                    <input type="checkbox"> I really want your website.
+                    <br>
+                    <input type="checkbox"> One of the best sites I've seen.
+                    <br>
+                    <input type="checkbox"> I sure wish my site looked as good as yours..
+                    <br>
+                    <input type="checkbox"> I have no taste and I'm pretty dense, so your site didn't do much for me.
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Choose the one thing you love best about my web site:</b>
+                </td>
+                <td>
+                    <input type="radio" name="choice"> That gorgeous picture of you.
+                    <br>
+                    <input type="radio" name="choice"> All the beautiful pictures of your cats.
+                    <br>
+                    <input type="radio" name="choice"> The inspiring recap of your suburban childhood.
+                    <br>
+                    <input type="radio" name="choice"> The detailed list of all your Elvis memorabilia.
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>If my web site were a book, how many copies would it sell?</b>
+                </td>
+                <td>
+                    <select size="3">
+                        <option>Millions, for sure.</option>
+                        <option>100,000+ (would be Oprah's favorite)</option>
+                        <option>Thousands (and under-appreciated classic)</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>How can I improve my web site?</b></td>
+                <td>
+                    <select>
+                        <option>Couldn't be better.</option>
+                        <option>Add more pictures.</option>
+                        <option>Improve the design.</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Feel free to type more praise, gift offers, etc. below:</b>
+                </td>
+                <td style="white-space: nowrap;">
+                    <textarea rows="4" cols="50"></textarea>
+                    <input type="submit" value="Click Here to Submit">
+                    <input type="reset" value="Erase and Start Over">
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

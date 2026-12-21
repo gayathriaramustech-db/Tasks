@@ -1,0 +1,98 @@
+
+.bug-list-container {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.bug-list-heading {
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bug-list-heading h2 {
+    font-size: 19px;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.bug-list-heading p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.issue-count {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bug-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.bug-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 15px;
+    white-space: nowrap;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.bug-table td {
+    padding: 16px 15px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.bug-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.bug-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.no-bugs {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.no-bugs h3 {
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.no-bugs p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .bug-list-heading {
+        padding: 16px;
+    }
+
+    .bug-table th,
+    .bug-table td {
+        padding: 12px;
+    }
+}
