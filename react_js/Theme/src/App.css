@@ -1,0 +1,38 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    min-height: calc(100vh - 65px);
+    padding: 70px 30px;
+    transition: 0.3s ease;
+}
+
+.page.light {
+    background-color: #ffffff;
+    color: #222222;
+}
+
+.page.dark {
+    background-color: #181818;
+    color: #ffffff;
+}
+
+.service-card {
+    transition: 0.3s;
+}
+
+.light .service-card,
+.light .profile-card {
+    background-color: #f3f4f6;
+}
+
+.dark .service-card,
+.dark .profile-card {
+    background-color: #292929;
+}

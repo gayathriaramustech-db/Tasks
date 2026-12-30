@@ -1,0 +1,155 @@
+.about-page {
+  width: 100%;
+}
+
+.about-hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+}
+
+.about-heading {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.85rem;
+}
+
+.about-description {
+  font-size: 1.04rem;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.about-card {
+  background-color: #ffffff;
+  border: 1px solid #e0f2fe;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 22px rgba(14, 116, 144, 0.06);
+}
+
+.about-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+.tech-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tech-name {
+  font-weight: 600;
+  color: #0369a1;
+  font-size: 0.98rem;
+}
+
+.tech-role {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.about-text {
+  font-size: 0.97rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 1.15rem;
+}
+
+.about-text.note {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.api-doc-link {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.api-doc-link:hover {
+  text-decoration: underline;
+}
+
+.endpoint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.endpoint-item {
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.endpoint-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0c4a6e;
+}
+
+.endpoint-code {
+  font-size: 0.9rem;
+  color: #0369a1;
+}
+
+.about-action {
+  margin-top: 2.25rem;
+  text-align: center;
+}
+
+.about-home-btn {
+  display: inline-block;
+  padding: 0.8rem 1.75rem;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.about-home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3);
+}
+
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-heading {
+    font-size: 1.8rem;
+  }
+}

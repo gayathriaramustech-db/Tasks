@@ -1,0 +1,12 @@
+.home {
+    text-align: center;
+}
+
+.home button {
+    padding: 12px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

@@ -1,0 +1,120 @@
+.home-page {
+  width: 100%;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.welcome-heading {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.6rem;
+}
+
+.welcome-subtitle {
+  max-width: 580px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.02rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.weather-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.error-box {
+  background-color: #ffffff;
+  border: 1px solid #fecaca;
+  border-left: 5px solid #ef4444;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.08);
+  text-align: center;
+}
+
+.error-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin-bottom: 0.4rem;
+}
+
+.error-message {
+  font-size: 0.96rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.retry-button {
+  padding: 0.6rem 1.35rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #0284c7;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-button:hover {
+  background-color: #0369a1;
+}
+
+.forecast-cta {
+  margin-top: 2rem;
+  padding: 1.35rem 1.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e0f2fe;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.06);
+}
+
+.forecast-cta-text {
+  font-size: 0.98rem;
+  color: #334155;
+}
+
+.forecast-cta-link {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.forecast-cta-link:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .welcome-heading {
+    font-size: 1.8rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .forecast-cta {
+    flex-direction: column;
+    text-align: center;
+  }
+}
